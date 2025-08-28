@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SøvnAkademiet - Modul 1: Psykoedukation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #F4F0EB;
+            color: #232629;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: #F9F9F9;
+            border-bottom: 1px solid rgba(216, 202, 184, 0.3);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: #0F3557;
+            font-size: 1.3rem;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: #0F3557;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+
+        .progress-bar-container {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 8px;
+            background: rgba(62, 142, 126, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #3E8E7E;
+            width: 35%;
+            transition: width 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .progress-text {
+            font-size: 0.9rem;
+            color: #555555;
+            font-weight: 500;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: #3E8E7E;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 500;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 40px;
+            padding: 40px 0;
+            min-height: calc(100vh - 120px);
+        }
+
+        .video-section {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(216, 202, 184, 0.2);
+        }
+
+        .module-header {
+            margin-bottom: 24px;
+        }
+
+        .module-breadcrumb {
+            font-size: 0.9rem;
+            color: #3E8E7E;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .module-title {
+            font-size: 1.8rem;
+            color: #0F3557;
+            font-weight: 500;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .module-subtitle {
+            font-size: 1rem;
+            color: #555555;
+            font-weight: 400;
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+
+
+        .video-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .video-duration {
+            font-size: 0.9rem;
+            color: #555555;
+        }
+
+        .video-speed {
+            display: flex;
+            gap: 8px;
+        }
+
+        .speed-btn {
+            padding: 4px 12px;
+            border: 1px solid #3E8E7E;
+            background: transparent;
+            color: #3E8E7E;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .speed-btn.active {
+            background: #3E8E7E;
+            color: white;
+        }
+
+        .speed-btn:hover {
+            background: #3E8E7E;
+            color: white;
+        }
+
+        /* Content Description */
+        .content-description {
+            background: #F9F9F9;
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            border-left: 4px solid #3E8E7E;
+        }
+
+        .content-description h3 {
+            color: #0F3557;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .content-description p {
+            color: #555555;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .learning-objectives {
+            list-style: none;
+        }
+
+        .learning-objectives li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            color: #555555;
+        }
+
+        .learning-objectives li::before {
+            content: "✓";
+            color: #3E8E7E;
+            font-weight: 600;
+            margin-right: 12px;
+            margin-top: 2px;
+        }
+
+        /* Navigation Buttons */
+        .lesson-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn-primary {
+            background: #3E8E7E;
+            color: white;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-btn-primary:hover {
+            background: #2D6B61;
+            transform: translateY(-1px);
+        }
+
+        .nav-btn-secondary {
+            background: transparent;
+            color: #3E8E7E;
+            border: 1px solid #3E8E7E;
+        }
+
+        .nav-btn-secondary:hover {
+            background: #3E8E7E;
+            color: white;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            height: fit-content;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(216, 202, 184, 0.2);
+            position: sticky;
+            top: 120px;
+        }
+
+        .sidebar h3 {
+            color: #0F3557;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .lesson-list {
+            list-style: none;
+        }
+
+        .lesson-item {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(216, 202, 184, 0.2);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lesson-item:last-child {
+            border-bottom: none;
+        }
+
+        .lesson-item:hover {
+            background: rgba(62, 142, 126, 0.05);
+            margin: 0 -12px;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .lesson-item.current {
+            background: rgba(62, 142, 126, 0.1);
+            margin: 0 -12px;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .lesson-title {
+            color: #0F3557;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .lesson-item.current .lesson-title {
+            color: #3E8E7E;
+        }
+
+        .lesson-duration {
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .lesson-status {
+            float: right;
+            color: #3E8E7E;
+            font-size: 0.8rem;
+        }
+
+        /* Resources */
+        .resources {
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(216, 202, 184, 0.2);
+        }
+
+        .resource-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            text-decoration: none;
+            color: #555555;
+            transition: color 0.2s ease;
+        }
+
+        .resource-item:hover {
+            color: #3E8E7E;
+        }
+
+        .resource-icon {
+            width: 20px;
+            height: 20px;
+            background: #3E8E7E;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.7rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .progress-bar-container {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .video-container {
+                height: 250px;
+            }
+
+            .lesson-navigation {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+             <a href="#" class="logo">
+    <img src="Logo.jpg" alt="SøvnAkademiet logo" style="height:200px; width:auto;">
+</a>
+
+                
+                <div class="progress-bar-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <span class="progress-text">3 af 8 moduler</span>
+                </div>
+
+                <div class="user-menu">
+                    <div class="user-avatar">MH</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Video Section -->
+            <main class="video-section">
+                <div class="module-header">
+                    <div class="module-breadcrumb">
+                        <span>Modul 1</span>
+                        <span>•</span>
+                        <span>Lektion 3 af 5</span>
+                    </div>
+                    <h1 class="module-title">Biologisk regulering af søvnen</h1>
+                    <p class="module-subtitle">Hvilke faktorer betyder noget for, at vi kan sove?</p>
+                </div>
+
+                <!-- Video Container -->
+                <div class="video-container">
+  <video id="lessonVideo" controls>
+    <source src="test-video.mp4" type="video/mp4">
+    Din browser understøtter ikke video.
+  </video>
+</div>
+
+
+                <!-- Video Controls -->
+                <div class="video-controls">
+                    <span class="video-duration">Varighed: 8:42</span>
+                    <div class="video-speed">
+                        <button class="speed-btn">0.75x</button>
+                        <button class="speed-btn active">1x</button>
+                        <button class="speed-btn">1.25x</button>
+                        <button class="speed-btn">1.5x</button>
+                    </div>
+                </div>
+
+                <!-- Content Description -->
+                <div class="content-description">
+                    <h3>Hvad lærer du i denne lektion?</h3>
+                    <p>I denne video får du en grundig forståelse af, hvordan din krop naturligt regulerer søvn og vågenhed. Vi gennemgår de vigtigste biologiske processer, der påvirker din søvnkvalitet.</p>
+                    
+                    <ul class="learning-objectives">
+                        <li>Forstå cirkadisk rytme og dens betydning for søvn</li>
+                        <li>Lær om melatonin og cortisol-produktionen</li>
+                        <li>Identificer faktorer der kan forstyrre din naturlige søvnrytme</li>
+                        <li>Få praktiske råd til at styrke din biologiske søvnregulering</li>
+                    </ul>
+                </div>
+
+                <!-- Navigation -->
+                <div class="lesson-navigation">
+                    <a href="#" class="nav-btn nav-btn-secondary">
+                        ← Forrige lektion
+                    </a>
+                    <a href="#" class="nav-btn nav-btn-primary">
+                        Næste lektion →
+                    </a>
+                </div>
+            </main>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <h3>Modul 1: Psykoedukation</h3>
+                
+                <ul class="lesson-list">
+                    <li class="lesson-item">
+                        <div class="lesson-title">1. Introduktion til modul 1</div>
+                        <div class="lesson-duration">3:20</div>
+                        <div class="lesson-status">✓</div>
+                    </li>
+                    <li class="lesson-item">
+                        <div class="lesson-title">2. Søvnbehov</div>
+                        <div class="lesson-duration">6:15</div>
+                        <div class="lesson-status">✓</div>
+                    </li>
+                    <li class="lesson-item current">
+                        <div class="lesson-title">3. Biologisk regulering af søvnen</div>
+                        <div class="lesson-duration">8:42</div>
+                        <div class="lesson-status">▶</div>
+                    </li>
+                    <li class="lesson-item">
+                        <div class="lesson-title">4. Udvikling af insomni</div>
+                        <div class="lesson-duration">7:30</div>
+                    </li>
+                    <li class="lesson-item">
+                        <div class="lesson-title">5. Introduktion til søvndagbog</div>
+                        <div class="lesson-duration">5:45</div>
+                    </li>
+                </ul>
+
+                <div class="resources">
+                    <h4 style="color: #0F3557; margin-bottom: 16px; font-size: 1rem;">Ressourcer</h4>
+                    <a href="#" class="resource-item">
+                        <div class="resource-icon">📄</div>
+                        <span>Modul 1 Manual (PDF)</span>
+                    </a>
+                    <a href="#" class="resource-item">
+                        <div class="resource-icon">📊</div>
+                        <span>Søvndagbog</span>
+                    </a>
+                    <a href="#" class="resource-item">
+                        <div class="resource-icon">📚</div>
+                        <span>Artikler om søvn</span>
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+        // Video funktionalitet
+        const video = document.getElementById('lessonVideo');
+        const speedButtons = document.querySelectorAll('.speed-btn');
+        const durationDisplay = document.querySelector('.video-duration');
+
+        // Opdater varighed når video er loadet
+        video.addEventListener('loadedmetadata', function() {
+            const minutes = Math.floor(video.duration / 60);
+            const seconds = Math.floor(video.duration % 60);
+            durationDisplay.textContent = `Varighed: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+        });
+
+        // Hastigheds kontroller
+        speedButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Fjern aktiv klasse fra alle knapper
+                speedButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Tilføj aktiv klasse til klikket knap
+                this.classList.add('active');
+                
+                // Sæt video hastighed
+                const speed = parseFloat(this.textContent.replace('x', ''));
+                video.playbackRate = speed;
+            });
+        });
+
+        // Automatisk pause når bruger scroller væk (valgfrit)
+        let videoContainer = document.querySelector('.video-container');
+        
+        function checkVideoVisibility() {
+            const rect = videoContainer.getBoundingClientRect();
+            const isVisible = rect.top >= 0 && rect.bottom <= window.innerHeight;
+            
+            if (!isVisible && !video.paused) {
+                // Valgfrit: pause video når den ikke er synlig
+                // video.pause();
+            }
+        }
+
+        window.addEventListener('scroll', checkVideoVisibility);
+
+        // Progress tracking (demo - tilpas til jeres backend)
+        video.addEventListener('ended', function() {
+            console.log('Video completed - update progress in your backend');
+            // Her kan I kalde jeres API for at markere lektionen som gennemført
+        });
+    </script>
+</body>
+</html>
